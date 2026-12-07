@@ -12,7 +12,7 @@
 - **Veri seti:** Credit Risk Dataset — kayıt: [OpenML id 43454](https://www.openml.org/search?type=data&id=43454), asıl kaynak: Kaggle `laotse/credit-risk-dataset`
 - **Lisans:** CC0: Public Domain
 - **Görev:** İkili sınıflandırma. Hedef `loan_status` (1 = kredi ödenmedi, 0 = ödendi)
-- **Hassas sütun:** `person_age` (fairness için `age_group`: 18-24, 25-34, 35+)
+- **Hassas sütun:** `person_age`. Veri minimizasyonu için **modele girmiyor**; fairness ölçümü için `age_group` (18-24, 25-34, 35+) ayrı tutuluyor
 - **Boyut:** 32.581 satır × 12 sütun (temizlik sonrası 32.409)
 
 ## Klasör yapısı
@@ -38,8 +38,8 @@ Notebook'lar Google Colab için yazıldı ve **sırayla** çalıştırılmalı (
 | 4 | `04_explain.ipynb` | Permutation importance, SHAP, 3 tahminin açıklaması | `docs/feature_importance.md`, `docs/xai_cases.md` |
 | 5 | `05_ethics.ipynb` | Yaş gruplarına göre fairness, k-anonimlik, veri minimizasyonu | `docs/fairness.md`, `docs/k_anonymity.md`, `docs/privacy_results.md` |
 
-- 01 ve 02, Task 1 ile Task 2'yi aynı oturumda çalıştırmak için tek notebook'ta birleştirilebilir; ayrı çalıştırılırsa 02 ham veriyi `data/raw/`'dan okur.
-- 03–05 Google Drive'ı bağlar ve `MyDrive/AIDE_Project` klasörü varsa orada çalışır. Klasör yoksa dosyaları Colab'ın geçici alanına yazar.
+- Her notebook ayrı bir Colab oturumunda çalışır; aralarındaki bağlantı Google Drive'daki ortak klasördür. Hepsi başta Drive'ı bağlar ve `MyDrive/AIDE_Project` klasöründe çalışır (01 ve 02 klasörü yoksa oluşturur).
+- 02 ham veriyi `data/raw/`'dan okur; dosya yoksa Kaggle'dan yeniden indirir.
 - `models/` klasörü repoda yok (`.gitignore`); `03_model.ipynb` çalışınca oluşur. 04 ve 05 bu dosyayı kullanır.
 - `random_state=42` sabit, sonuçlar tekrar üretilebilir.
 
@@ -49,12 +49,12 @@ Notebook'lar Google Colab için yazıldı ve **sırayla** çalıştırılmalı (
 |---|---|---|---|---|---|
 | Baseline (hep "ödendi") | 0,781 | 0 | 0 | 0 | 0,500 |
 | Decision Tree (max_depth=6) | 0,921 | 0,934 | 0,687 | 0,792 | 0,884 |
-| **Random Forest (300 ağaç)** | **0,935** | **0,971** | **0,724** | **0,829** | **0,935** |
+| **Random Forest (300 ağaç)** | **0,937** | **0,978** | **0,728** | **0,835** | **0,932** |
 
-- **En önemli özellikler:** kredi/gelir oranı, ev durumu, kredi notu, kredi amacı, gelir. `person_age` etkisi neredeyse sıfır.
-- **Fairness:** Haksız ret oranı (FPR) gruplar arasında eşit; recall farkı 0,064 (25-34 grubu en düşük).
-- **Gizlilik:** Ham veride k = 1 (satırların %51,6'sı benzersiz). Genelleştirme + 82 satır bastırma ile k ≥ 5; F1 0,829 → 0,798.
-- **Veri minimizasyonu:** `person_age` çıkarılınca F1 0,835 — yaş modele katkı sağlamıyor.
+- **En önemli özellikler:** kredi/gelir oranı, ev durumu, kredi notu, kredi amacı, gelir.
+- **Fairness:** Haksız ret oranı (FPR) gruplar arasında eşit (0,004–0,005); recall farkı 0,052 (25-34 grubu en düşük).
+- **Veri minimizasyonu:** `person_age` ana modelde yok. Yaş geri eklenince F1 artmıyor (0,835 → 0,832), recall farkı büyüyor (0,052 → 0,059) ve 35+ grubunda FPR iki katına çıkıyor (0,004 → 0,009).
+- **Gizlilik:** Ham veride k = 1 (satırların %51,6'sı benzersiz). Genelleştirme + 82 satır bastırma ile k ≥ 5; F1 0,835 → 0,799.
 
 Ayrıntılar: `docs/model_card.md`, `docs/datasheet.md`, `docs/threat_map.md`
 

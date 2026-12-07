@@ -18,7 +18,7 @@
 
 | Sütun | Açıklama | Tip |
 |---|---|---|
-| `person_age` | Yaş (**hassas sütun**) | sayı |
+| `person_age` | Yaş (**hassas sütun**; modele girmiyor, sadece fairness ve k-anonimlik analizinde kullanılıyor) | sayı |
 | `person_income` | Yıllık gelir | sayı |
 | `person_home_ownership` | Ev durumu: RENT, MORTGAGE, OWN, OTHER | kategori |
 | `person_emp_length` | Çalışma süresi (yıl) | sayı |
